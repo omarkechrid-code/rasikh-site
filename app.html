@@ -12,18 +12,19 @@
 <meta property="og:url" content="https://rasikh-app.com/app">
 <meta property="og:image" content="https://rasikh-app.com/preview-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script>if(window.innerWidth<=700)location.replace('/try/')</script>
+<script>if(window.innerWidth<=700)location.replace('/try/');const fit=()=>document.documentElement.style.setProperty('--k',Math.max(.68,Math.min(1,(innerHeight-130)/864)));fit();addEventListener('resize',fit)</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.demo{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;margin:24px 0 56px}
+.demo{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;margin:0 0 32px}
 .demo h1{text-align:left;margin:0 0 14px}
 .demo p{color:var(--sub);font-size:17px;margin:0 0 16px}
 .demo ul{color:var(--sub);padding-left:20px;margin:0 0 20px;font-size:16px;line-height:1.7}
-.phone{border-radius:48px;padding:10px;background:linear-gradient(160deg,#E9C46A,#8F6710);box-shadow:0 24px 60px #0009}
-.phone iframe{display:block;border:0;border-radius:39px;width:390px;height:min(800px,calc(100vh - 60px));min-height:560px;background:#041A17}
+.stage{width:calc(410px*var(--k,1));height:calc(864px*var(--k,1))}
+.phone{width:410px;height:864px;box-sizing:border-box;border-radius:56px;padding:10px;background:linear-gradient(160deg,#E9C46A,#8F6710);box-shadow:0 24px 60px #0009;transform:scale(var(--k,1));transform-origin:0 0}
+.phone iframe{display:block;border:0;border-radius:46px;width:390px;height:844px;background:#041A17}
 .small{font-size:14px!important}
 @media(max-width:900px){.demo{gap:28px}}
 </style>
@@ -36,7 +37,7 @@
 <p>This is the app itself, running in your browser. Tap anything.</p>
 <ul><li>Open today’s page and mark it memorized</li><li>Revise a page you already know</li><li>Try a sample halaqah as a teacher</li><li>Learn the Arabic letters and tajweed</li></ul>
 <p class="small">It opens with sample progress, and there’s no account. What you do here is saved only in this browser. Rasikh comes to iPhone and Android in 2027.</p></div>
-<div class="phone"><iframe src="/try/" title="Rasikh app" allow="autoplay"></iframe></div>
+<div class="stage"><div class="phone"><iframe src="/try/" title="Rasikh app" allow="autoplay"></iframe></div></div>
 </main>
 <footer><span>© 2026 Rasikh</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:support@rasikh-app.com">support@rasikh-app.com</a></span></footer>
 </div>
