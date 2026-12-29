@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Rasikh: try the app</title><meta name="robots" content="noindex"><meta name="theme-color" content="#041A17">
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" type="image/png" href="/favicon.png"/><style>body{background:#041A17}#boot{position:fixed;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;color:#E9C46A;font:600 15px system-ui,sans-serif;text-align:center;padding:24px}#boot img{width:84px;border-radius:20px}</style></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div><div id="boot"><img src="/logo.png" alt=""><span id="bootmsg">Opening Rasikh…</span></div>
+  
+<script>
+(async()=>{
+  const add=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.body.appendChild(e)});
+  const boot=document.getElementById('boot');
+  try{
+    const [r]=await Promise.all([fetch('/try/common-70cf004245841c096ef72c4eba696ef5.js.gz'),add('/try/expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js')]);
+    if(!r.ok) throw new Error(r.status);
+    let b=new Uint8Array(await r.arrayBuffer());
+    if(b[0]===31&&b[1]===139) b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+    const u=URL.createObjectURL(new Blob([b],{type:'text/javascript'}));
+    await add(u);URL.revokeObjectURL(u);
+    await add('/try/entry-b2028b7fb17ce99c394216e6c0c82eba.js');
+    const root=document.getElementById('root');
+    const done=()=>{if(root.innerText.trim()){boot.remove();return true}};
+    if(!done()){const t=setInterval(()=>done()&&clearInterval(t),100)}
+  }catch(e){document.getElementById('bootmsg').textContent="The app couldn't load. Check your connection, or try an up-to-date browser."}
+})();
+</script></body>
+</html>
