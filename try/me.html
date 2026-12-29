@@ -36,7 +36,7 @@
   const add=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.body.appendChild(e)});
   const boot=document.getElementById('boot');
   try{
-    const [r]=await Promise.all([fetch('/try/common-70cf004245841c096ef72c4eba696ef5.js.gz'),add('/try/expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js')]);
+    const [r]=await Promise.all([fetch('/try/common-3fd211654c440092b6d82d6dd5e0a336.js.gz'),add('/try/expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js')]);
     if(!r.ok) throw new Error(r.status);
     let b=new Uint8Array(await r.arrayBuffer());
     if(b[0]===31&&b[1]===139) b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
